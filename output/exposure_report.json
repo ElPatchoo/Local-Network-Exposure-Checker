@@ -1,0 +1,74 @@
+{
+    "generated": "2026-11-29 13:40:45",
+    "summary": {
+        "total": 4,
+        "OPEN": 3,
+        "CLOSED": 1,
+        "FILTERED": 0,
+        "ERROR": 0,
+        "levels": {
+            "NONE": 1,
+            "LOW": 1,
+            "MEDIUM": 2,
+            "REVIEW": 0
+        }
+    },
+    "results": [
+        {
+            "target": "127.0.0.1",
+            "port": 18080,
+            "state": "OPEN",
+            "service": "HTTP",
+            "banner": "COMP H2702 local HTTP test service",
+            "http_status": 200,
+            "content_type": "text/plain",
+            "server_header": "BaseHTTP/0.6 Python/3.13.3",
+            "exposure": "MEDIUM",
+            "notes": "Service discloses software/version details, which helps an attacker fingerprint it and look up known vulnerabilities. Plain HTTP - traffic is not encrypted."
+        },
+        {
+            "target": "127.0.0.1",
+            "port": 19090,
+            "state": "OPEN",
+            "service": "TCP (banner)",
+            "banner": "COMP H2702 Banner Service v1.0",
+            "http_status": "",
+            "content_type": "",
+            "server_header": "",
+            "exposure": "MEDIUM",
+            "notes": "Service discloses software/version details, which helps an attacker fingerprint it and look up known vulnerabilities."
+        },
+        {
+            "target": "127.0.0.1",
+            "port": 20001,
+            "state": "OPEN",
+            "service": "TCP (banner)",
+            "banner": "COMP H2702 Generic TCP Service",
+            "http_status": "",
+            "content_type": "",
+            "server_header": "",
+            "exposure": "LOW",
+            "notes": "Service is identified and gives away no version details."
+        },
+        {
+            "target": "127.0.0.1",
+            "port": 20002,
+            "state": "CLOSED",
+            "service": "",
+            "banner": "",
+            "http_status": "",
+            "content_type": "",
+            "server_header": "",
+            "exposure": "NONE",
+            "notes": "Port is not accepting connections from this host."
+        }
+    ],
+    "input_problems": [],
+    "blocked_targets": [],
+    "interpretation": [
+        "3 of 4 checked ports are open (accepting TCP connections).",
+        "2 port(s) leak software/version info - review these first, as version details let an attacker match the service to known CVEs.",
+        "An open port is not automatically a vulnerability. It means a service is listening; the risk depends on what that service is, how it is configured and who can reach it.",
+        "These checks were made from this machine to 127.0.0.1, so they show what is reachable locally. They do not prove whether the services are reachable from the network."
+    ]
+}

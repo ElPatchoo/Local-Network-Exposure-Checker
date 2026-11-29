@@ -1,0 +1,35 @@
+LOCAL NETWORK EXPOSURE REPORT
+Generated: 2026-11-29 13:40:45
+
+Target: 127.0.0.1  Port: 18080
+  State:    OPEN
+  Service:  HTTP
+  Banner/body: COMP H2702 local HTTP test service
+  HTTP status: 200
+  Content-Type: text/plain
+  Server header: BaseHTTP/0.6 Python/3.13.3
+  Exposure: MEDIUM - Service discloses software/version details, which helps an attacker fingerprint it and look up known vulnerabilities. Plain HTTP - traffic is not encrypted.
+
+Target: 127.0.0.1  Port: 19090
+  State:    OPEN
+  Service:  TCP (banner)
+  Banner/body: COMP H2702 Banner Service v1.0
+  Exposure: MEDIUM - Service discloses software/version details, which helps an attacker fingerprint it and look up known vulnerabilities.
+
+Target: 127.0.0.1  Port: 20001
+  State:    OPEN
+  Service:  TCP (banner)
+  Banner/body: COMP H2702 Generic TCP Service
+  Exposure: LOW - Service is identified and gives away no version details.
+
+Target: 127.0.0.1  Port: 20002
+  State:    CLOSED
+  Exposure: NONE - Port is not accepting connections from this host.
+
+SUMMARY: 3 open, 1 closed, 0 filtered, 0 error
+
+Interpretation:
+  - 3 of 4 checked ports are open (accepting TCP connections).
+  - 2 port(s) leak software/version info - review these first, as version details let an attacker match the service to known CVEs.
+  - An open port is not automatically a vulnerability. It means a service is listening; the risk depends on what that service is, how it is configured and who can reach it.
+  - These checks were made from this machine to 127.0.0.1, so they show what is reachable locally. They do not prove whether the services are reachable from the network.

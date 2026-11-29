@@ -1,0 +1,5 @@
+target,port,state,service,banner,http_status,content_type,server_header,exposure,notes
+127.0.0.1,18080,OPEN,HTTP,COMP H2702 local HTTP test service,200,text/plain,BaseHTTP/0.6 Python/3.13.3,MEDIUM,"Service discloses software/version details, which helps an attacker fingerprint it and look up known vulnerabilities. Plain HTTP - traffic is not encrypted."
+127.0.0.1,19090,OPEN,TCP (banner),COMP H2702 Banner Service v1.0,,,,MEDIUM,"Service discloses software/version details, which helps an attacker fingerprint it and look up known vulnerabilities."
+127.0.0.1,20001,OPEN,TCP (banner),COMP H2702 Generic TCP Service,,,,LOW,Service is identified and gives away no version details.
+127.0.0.1,20002,CLOSED,,,,,,NONE,Port is not accepting connections from this host.

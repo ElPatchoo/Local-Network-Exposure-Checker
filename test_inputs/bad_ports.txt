@@ -1,0 +1,10 @@
+# ports file with problems on purpose - for testing error handling
+18080
+abc
+70000
+-5
+
+19090
+19090
+20001
+20002
