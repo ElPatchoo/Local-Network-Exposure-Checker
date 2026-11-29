@@ -28,21 +28,13 @@ Every open port on a pc accepts connections, which opens up its attack surface. 
 ## How to run
 
 1. Open **Terminal 1** in the project folder and start the test services. Leave it running.
-
+   ```
    python local_test_services.py
-
    ```
-
-   ```
-
 2. Open **Terminal 2** in the same folder and run the checker:
-
+   ```
    python exposure_checker.py
-
    ```
-
-   ```
-
 3. Read the report in the terminal, or open the saved files in `output/`:
    - `exposure_report.txt` for a readable summary
    - `exposure_report.csv` to open in Excel
